@@ -25,7 +25,7 @@ function App() {
     setLoading(true)
     setReview("")
     try {
-      const response = await axios.post('http://localhost:3000/ai/get-review', { code })
+      const response = await axios.post('https://codereview-backend-1-r9dt.onrender.com/ai/get-review', { code })
       setReview(response.data)
     } catch (error) {
       if (error.response && error.response.status === 503) {
