@@ -1,0 +1,129 @@
+* {
+  margin: 0%;
+  padding: 0%;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+main {
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+main .left,
+main .right {
+  height: 100%;
+  flex-basis: 50%;
+  border-radius: 0.7rem;
+}
+
+main .left {
+  background-color: #000000;
+  position: relative;
+}
+
+.left .code,
+.code pre,
+.code pre code {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  border-radius: 0.7rem;
+  background-color: #0c0c0c;
+}
+
+main .left .review {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  background-color: rgb(219, 219, 255);
+  color: #000000;
+  padding: 0.5rem 2rem;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  border-radius: 0.7rem;
+}
+
+
+main .right {
+  background-color: #343434;
+  padding: 1rem 2rem;
+  font-size: 1.5rem;
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+    padding: 1rem 0.5rem;
+    gap: 0.5rem;
+  }
+  main .left,
+  main .right {
+    flex-basis: 100%;
+    height: auto;
+    min-height: 200px;
+  }
+  main .right {
+    font-size: 1rem;
+    padding: 0.5rem 1rem;
+  }
+  main .left .review {
+    bottom: 0.5rem;
+    right: 0.5rem;
+    padding: 0.4rem 1.2rem;
+    font-size: 0.95rem;
+  }
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #646cff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 1rem 1.5rem 0.5rem 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #646cff;
+}
+.header-left {
+  flex-basis: 100%;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0.5rem 0.5rem 0.25rem 0.5rem;
+    font-size: 1rem;
+  }
+  .header-left {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
