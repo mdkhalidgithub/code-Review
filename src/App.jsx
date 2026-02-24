@@ -9,32 +9,33 @@ import axios from 'axios'
 import './App.css'
 
 function App() {
-  const [ count, setCount ] = useState(0)
-  const [ code, setCode ] = useState(` function sum() {
+  const [code, setCode] = useState(` function sum() {
   return 1 + 1
-}`)
+}`);
 
-  const [ review, setReview ] = useState("")
-  const [ loading, setLoading ] = useState(false)
+  const [review, setReview] = useState("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    prism.highlightAll()
-  }, [])
+    prism.highlightAll();
+  }, []);
 
   async function reviewCode() {
-    setLoading(true)
-    setReview("")
+    setLoading(true);
+    setReview("");
     try {
-      const response = await axios.post('https://codereview-backend-1-r9dt.onrender.com/ai/get-review', { code })
-      setReview(response.data)
+      const response = await axios.post('https://codereview-backend-1-r9dt.onrender.com/ai/get-review', { code });
+      setReview(response.data);
     } catch (error) {
+      console.error('Review error:', error);
       if (error.response && error.response.status === 503) {
         setReview("The AI service is temporarily overloaded. Please try again in a few moments.");
       } else {
         setReview("Error fetching review. Please try again later.");
       }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false)
   }
 
   return (
