@@ -164,8 +164,8 @@ function App() {
                   <strong>Suggested Actions:</strong>
                   <ul>
                     <li>Wait a minute or two for the API rate limit/quota to reset.</li>
-                    <li>Update your <code>OPENROUTER_API_KEY</code> in the backend <code>.env</code> file.</li>
-                    <li>If the free-tier model fails repeatedly, consider checking your OpenRouter credits or switching keys.</li>
+                    <li>Ensure you have configured either <code>GOOGLE_GEMINI_KEY</code> or <code>OPENROUTER_API_KEY</code> in your backend <code>.env</code> file.</li>
+                    <li>If using a free-tier key, you might need to wait or get a new API key from Google AI Studio or OpenRouter.</li>
                   </ul>
                 </div>
               </div>
